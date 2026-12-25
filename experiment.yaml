@@ -1,0 +1,166 @@
+id: E000041
+title: Muon against AdamW for a GRU on NARMA-10 and Lorenz sequence prediction
+slug: muon-gru
+status: concluded
+derived_from: E000018
+techniques:
+- Muon optimizer
+- AdamW
+- GRU
+- NARMA-10
+- Lorenz-63
+- independent tuning draws
+- equivalence testing (TOST)
+references:
+- title: 'Delving into Muon and Beyond: Deep Analysis and Extensions (arXiv:2602.04669), found in the 2026-12-25 search'
+  url: https://arxiv.org/abs/2602.04669
+  reason: 'controlled study: Muon is not consistently better than Adam; transformers and LLMs'
+- title: Fantastic Pretraining Optimizers and Where to Find Them (arXiv:2509.02046), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/2509.02046
+  reason: after tuning, matrix-based optimizers gain about 1.3x for models under 520M parameters; transformers
+- title: Orthogonal Gated Recurrent Unit with Neumann-Cayley Transformation (arXiv:2208.06496), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/2208.06496
+  reason: orthogonal GRU weights help on some tasks; a parametrization, not an optimizer
+- title: E000011, E000018-r2 and E000031 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000031
+  reason: 'parents: Muon on KAN and structured heads, the GRU benchmark'
+fields:
+- optimization
+- recurrent networks
+hypothesis:
+  h1: Training a 64-unit GRU on NARMA-10 and on Lorenz-63 next-step-ahead prediction (test nRMSE), using Muon on the two stacked-gate
+    weight matrices and AdamW on the rest, gives a geometric-mean test nRMSE that differs from that of an all-AdamW GRU by
+    at least 10%, on at least one of the two tasks (two-sided Welch on log nRMSE, Holm over 2), each arm tuned with 12 independent
+    trials of 3 tuning seeds and 10 final seeds, each on its own newly generated sequence.
+  h0: Each ratio is equivalent within +-10% (TOST, alpha 0.05); comparisons that are neither a difference nor equivalent are
+    reported as inconclusive.
+  preregistered_on: '2026-12-25'
+  preregistered_commit: 4c484a9
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- Muon
+- GRU
+- NARMA-10
+- Lorenz
+pros:
+- 'Pre-registered, equal-budget comparison (12 independent trials of 3 tuning seeds per arm and task, 10 final seeds each
+  on a newly generated sequence): on the exploratory Mackey-Glass task Muon gives a 3.2 times lower test nRMSE (ratio 0.309,
+  CI [0.277, 0.344]; medians 0.0027 against 0.0087), every Muon seed better than every AdamW seed'
+- On both confirmatory tasks the point estimates and the medians favour Muon (NARMA-10 median 0.0559 against 0.0727; Lorenz
+  0.1250 against 0.1497), and the tuned Muon configurations reach lower best validation nRMSE on NARMA-10 (0.0513 against
+  0.0786) and Mackey-Glass
+- The experiment exposes that the NARMA-10 final seed 7 sequence overflows (non-finite targets), a flaw that affects every
+  experiment using this generator with data seeds 100 to 109 (the post hoc script `scripts/sensitivity_data_artifact.py` shows
+  it)
+cons:
+- 'Both confirmatory comparisons are inconclusive: the intervals [0.302, 1.784] and [0.490, 1.316] are wide, so a Muon effect
+  of +-10% to +-30% cannot be excluded or confirmed with 10 seeds'
+- The NARMA-10 results contain one run per arm scored 1.0 because the generated sequence is non-finite, which widens the intervals;
+  the sensitivity analysis without that seed (post hoc) is still inconclusive (ratio 0.710, CI [0.457, 1.101])
+- Muon has one more tuned hyperparameter (`lr_muon`) than AdamW, which favours Muon, and the AdamW best learning rates on
+  Lorenz (0.021) and Mackey-Glass (0.029) are near the top of the range (0.03); one 64-unit GRU, three synthetic tasks, no
+  real data, no LSTM
+potential_benefits: 'Gives a first measurement of Muon on GRU gate matrices: no demonstrated advantage on NARMA-10 or Lorenz
+  at this scale, a large one on Mackey-Glass, and a data-generation bug to avoid in future NARMA experiments'
+conclusion: 'H1 is not supported: both confirmatory comparisons are inconclusive. The Muon / AdamW ratio of test nRMSE is
+  0.734 on NARMA-10 (95% CI [0.302, 1.784], Cohen''s d -0.33, Holm p = 0.73) and 0.803 on Lorenz-63 (CI [0.490, 1.316], d
+  -0.42, Holm p = 0.73): the point estimates favour Muon but the intervals include 1 and the TOST equivalence test is not
+  met (p = 0.69 and 0.70). One of the 10 NARMA-10 final runs per arm is scored 1.0 (non-finite): the sequence generated for
+  final seed 7 overflows, so it is a data artefact, not a training divergence; without it the NARMA-10 ratio is 0.710 (CI
+  [0.457, 1.101], p = 0.11, post hoc), still inconclusive. Exploratory (uncorrected): on Mackey-Glass Muon cuts the test nRMSE
+  to 0.309 of AdamW''s (CI [0.277, 0.344], d -10.2; medians 0.0027 against 0.0087). All numbers are for one 64-unit GRU on
+  three synthetic tasks with 10 seeds, each on its own generated sequence.'
+abstract: 'Muon orthogonalizes the update of weight matrices and has been studied for transformers; we found no study on gated
+  recurrent networks. We train a 64-unit GRU with Muon on its two stacked gate matrices (AdamW on the rest) or with AdamW
+  only, on NARMA-10, Lorenz-63 and Mackey-Glass prediction (12 independent tuning trials of 3 seeds per arm and task; 10 final
+  seeds, each on a newly generated sequence). The confirmatory comparisons are inconclusive: the Muon / AdamW ratio of test
+  nRMSE is 0.734 on NARMA-10 (95% CI [0.302, 1.784]) and 0.803 on Lorenz (CI [0.490, 1.316]). On Mackey-Glass (exploratory)
+  Muon reaches 0.309 of AdamW''s error (CI [0.277, 0.344]). One NARMA-10 sequence overflows and is scored 1.0 in both arms.
+  The study is limited to one GRU size and three synthetic tasks.'
+concluded_on: '2026-12-25'
+findings:
+- id: F-143
+  kind: 'null'
+  statement: 'Muon on the two stacked gate matrices of a 64-unit GRU against AdamW on all parameters, 10 seeds with a newly
+    generated sequence each and 12 independent tuning trials of 3 seeds per arm and task: the test nRMSE ratio Muon / AdamW
+    is 0.734 on NARMA-10 (95% CI [0.302, 1.784], Holm p = 0.73) and 0.803 on Lorenz-63 (CI [0.490, 1.316], Holm p = 0.73);
+    both inconclusive (TOST p = 0.69 and 0.70).'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-144
+  kind: positive
+  statement: 'Exploratory (uncorrected): on Mackey-Glass (horizon 40) the GRU with Muon reaches a test nRMSE ratio of 0.309
+    against AdamW (95% CI [0.277, 0.344], Cohen''s d -10.2); medians 0.0027 against 0.0087, with the 10 Muon seeds all below
+    the 10 AdamW seeds.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-145
+  kind: negative
+  statement: 'The NARMA-10 generator overflows (non-finite targets) for data seed 107, used by final seed 7 here: the run
+    is scored 1.0 in both arms, so the ''diverged'' count of 1 per arm in NARMA-10 is a data artefact, not a training divergence;
+    without it the Muon / AdamW ratio is 0.710 (95% CI [0.457, 1.101], post hoc), still inconclusive.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-25'
+    N: 2.5
+    E: 2.0
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 3.0
+    justification:
+      N: 'Muon has been studied for transformers and LLMs and a 2026 controlled study finds it not consistently better than
+        Adam (2602.04669), but the two 2026-12-25 searches (snippet-level) found no study of Muon on GRU or LSTM gate matrices
+        or on sequence prediction: a combination not found, in a small synthetic setting.'
+      E: 10 seeds per arm, 12 independent tuning trials of 3 seeds per arm and task; both confirmatory comparisons are inconclusive
+        (ratios 0.734 and 0.803, d -0.33 and -0.42, Holm p = 0.73, equivalence not shown), which is the weakest evidence tier;
+        the exploratory Mackey-Glass ratio 0.309 (d -10.2) is not corrected and is not part of the confirmatory family.
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit 4c484a9); one-command script; no
+        download (synthetic data); 0.69 h of summed run time (about 14 min wall) on one consumer GPU, three parallel groups;
+        no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory comparison on synthetic tasks with a 64-unit GRU; no application.'
+      A: 'Practical gain: not shown on the confirmatory tasks; the exploratory Mackey-Glass gain (3.2 times lower error) is
+        a narrow synthetic setting and is not usable as a recommendation yet.'
+      C: Muon and matrix-aware optimizers are a central topic (many 2025-2026 papers in the searches); recurrent networks
+        are less so.
+    search_queries:
+    - Muon optimizer recurrent neural network GRU LSTM orthogonalized update gates sequence prediction
+    - GRU NARMA-10 Lorenz prediction optimizer comparison AdamW versus orthogonal optimizers recurrent weight matrices
+  last_commit:
+    date: '2026-12-25'
+    N: 2.5
+    E: 2.0
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 3.0
+    justification:
+      N: 'Muon has been studied for transformers and LLMs and a 2026 controlled study finds it not consistently better than
+        Adam (2602.04669), but the two 2026-12-25 searches (snippet-level) found no study of Muon on GRU or LSTM gate matrices
+        or on sequence prediction: a combination not found, in a small synthetic setting.'
+      E: 10 seeds per arm, 12 independent tuning trials of 3 seeds per arm and task; both confirmatory comparisons are inconclusive
+        (ratios 0.734 and 0.803, d -0.33 and -0.42, Holm p = 0.73, equivalence not shown), which is the weakest evidence tier;
+        the exploratory Mackey-Glass ratio 0.309 (d -10.2) is not corrected and is not part of the confirmatory family.
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit 4c484a9); one-command script; no
+        download (synthetic data); 0.69 h of summed run time (about 14 min wall) on one consumer GPU, three parallel groups;
+        no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory comparison on synthetic tasks with a 64-unit GRU; no application.'
+      A: 'Practical gain: not shown on the confirmatory tasks; the exploratory Mackey-Glass gain (3.2 times lower error) is
+        a narrow synthetic setting and is not usable as a recommendation yet.'
+      C: Muon and matrix-aware optimizers are a central topic (many 2025-2026 papers in the searches); recurrent networks
+        are less so.
+    search_queries:
+    - Muon optimizer recurrent neural network GRU LSTM orthogonalized update gates sequence prediction
+    - GRU NARMA-10 Lorenz prediction optimizer comparison AdamW versus orthogonal optimizers recurrent weight matrices

@@ -1,0 +1,17 @@
+{
+ "task": "mackey_glass",
+ "arm": "gru_muon",
+ "seed": 4,
+ "data_seed": 104,
+ "cfg": {
+  "lr": 0.0023565063884037722,
+  "weight_decay": 0.0001736092402053965,
+  "clip": 0.4014538614158723,
+  "lr_muon": 0.03330188620650612
+ },
+ "val_nrmse": 0.001970004252438208,
+ "test_nrmse": 0.002415776507171736,
+ "train_seconds": 10.626697949002846,
+ "params": 12929,
+ "diverged": false
+}

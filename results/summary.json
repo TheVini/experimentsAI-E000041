@@ -1,0 +1,119 @@
+{
+ "cells": {
+  "narma10_gru_adamw": {
+   "n": 10,
+   "median": 0.07267258232977367,
+   "gmean": 0.1027722696329385,
+   "diverged": 1,
+   "seconds": 5.791072003397858
+  },
+  "narma10_gru_muon": {
+   "n": 10,
+   "median": 0.055860898408768435,
+   "gmean": 0.07547040132744522,
+   "diverged": 1,
+   "seconds": 10.14027559060196
+  },
+  "lorenz_gru_adamw": {
+   "n": 10,
+   "median": 0.1497423492482579,
+   "gmean": 0.1280451343839483,
+   "diverged": 0,
+   "seconds": 5.813820218098408
+  },
+  "lorenz_gru_muon": {
+   "n": 10,
+   "median": 0.12496070455141932,
+   "gmean": 0.10282018488160757,
+   "diverged": 0,
+   "seconds": 10.00939988909813
+  },
+  "mackey_glass_gru_adamw": {
+   "n": 10,
+   "median": 0.008715172046482887,
+   "gmean": 0.008817597299959373,
+   "diverged": 0,
+   "seconds": 5.745955919998233
+  },
+  "mackey_glass_gru_muon": {
+   "n": 10,
+   "median": 0.002674757737652589,
+   "gmean": 0.002721747154179737,
+   "diverged": 0,
+   "seconds": 10.077826386701782
+  }
+ },
+ "confirmatory": {
+  "narma10": {
+   "ratio": 0.7343459631376765,
+   "ratio_ci95": [
+    0.302240714238122,
+    1.784220219754178
+   ],
+   "cohens_d": -0.3267949817649104,
+   "p_raw": 0.474346264079016,
+   "p_tost": 0.6902182499402042,
+   "beyond_margin": true,
+   "p_holm": 0.7255168782046155,
+   "verdict": "inconclusive"
+  },
+  "lorenz": {
+   "ratio": 0.8029995468105586,
+   "ratio_ci95": [
+    0.49008302271726767,
+    1.3157123227873107
+   ],
+   "cohens_d": -0.4176934152600633,
+   "p_raw": 0.36275843910230776,
+   "p_tost": 0.6980893806841726,
+   "beyond_margin": true,
+   "p_holm": 0.7255168782046155,
+   "verdict": "inconclusive"
+  }
+ },
+ "exploratory": {
+  "mackey_glass": {
+   "ratio": 0.3086721996469806,
+   "ratio_ci95": [
+    0.2769038586066057,
+    0.34408522623827575
+   ],
+   "cohens_d": -10.180687450445024,
+   "p_raw": 1.4581785849987954e-14,
+   "p_tost": 0.999999999999969,
+   "beyond_margin": true
+  }
+ },
+ "tuning": {
+  "narma10_gru_adamw": {
+   "best_val": 0.07859243220405616,
+   "median_val": 0.2949152276033925,
+   "diverged_trials": 0
+  },
+  "narma10_gru_muon": {
+   "best_val": 0.0512659286899485,
+   "median_val": 0.2812910965973541,
+   "diverged_trials": 0
+  },
+  "lorenz_gru_adamw": {
+   "best_val": 0.15718525239849193,
+   "median_val": 0.1822392757600075,
+   "diverged_trials": 0
+  },
+  "lorenz_gru_muon": {
+   "best_val": 0.15761992319569226,
+   "median_val": 0.1680550863489988,
+   "diverged_trials": 0
+  },
+  "mackey_glass_gru_adamw": {
+   "best_val": 0.008711103630485037,
+   "median_val": 0.019016500585425606,
+   "diverged_trials": 0
+  },
+  "mackey_glass_gru_muon": {
+   "best_val": 0.002461627872707759,
+   "median_val": 0.004003397772463568,
+   "diverged_trials": 0
+  }
+ }
+}

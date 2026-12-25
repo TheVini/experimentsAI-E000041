@@ -1,0 +1,6 @@
+arm: gru_adamw
+clip: 3.587632606955481
+lr: 0.021055835747103544
+task: lorenz
+val_nrmse: 0.15718525239849193
+weight_decay: 4.983761233761081e-05

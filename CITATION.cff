@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000041: Muon against AdamW for a GRU on NARMA-10 and Lorenz sequence prediction"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: CC-BY-4.0
+repository-code: "https://github.com/TheVini/experimentsAI-E000041"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
+abstract: "Muon orthogonalizes the update of weight matrices and has been studied for transformers; we found no study on gated recurrent networks. We train a 64-unit GRU with Muon on its two stacked gate matrices (AdamW on the rest) or with AdamW only, on NARMA-10, Lorenz-63 and Mackey-Glass prediction (12 independent tuning trials of 3 seeds per arm and task; 10 final seeds, each on a newly generated sequence). The confirmatory comparisons are inconclusive: the Muon / AdamW ratio of test nRMSE is 0.734 on NARMA-10 (95% CI [0.302, 1.784]) and 0.803 on Lorenz (CI [0.490, 1.316]). On Mackey-Glass (exploratory) Muon reaches 0.309 of AdamW's error (CI [0.277, 0.344]). One NARMA-10 sequence overflows and is scored 1.0 in both arms. The study is limited to one GRU size and three synthetic tasks."
+keywords:
+  - "Muon"
+  - "GRU"
+  - "NARMA-10"
+  - "Lorenz"

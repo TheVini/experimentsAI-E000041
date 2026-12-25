@@ -1,0 +1,17 @@
+{
+ "task": "narma10",
+ "arm": "gru_muon",
+ "seed": 2,
+ "data_seed": 102,
+ "cfg": {
+  "lr": 0.012514683328153337,
+  "weight_decay": 4.466750570907395e-05,
+  "clip": 1.3163611625825558,
+  "lr_muon": 0.003829377241247812
+ },
+ "val_nrmse": 0.04607990802523039,
+ "test_nrmse": 0.04933778110600821,
+ "train_seconds": 10.409819595995941,
+ "params": 12929,
+ "diverged": false
+}

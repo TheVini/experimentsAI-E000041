@@ -1,0 +1,17 @@
+{
+ "task": "lorenz",
+ "arm": "gru_muon",
+ "seed": 6,
+ "data_seed": 106,
+ "cfg": {
+  "lr": 0.0030650832922887524,
+  "weight_decay": 0.00016822502022873715,
+  "clip": 0.11841798330105235,
+  "lr_muon": 0.0034201588441074536
+ },
+ "val_nrmse": 0.12327336796600437,
+ "test_nrmse": 0.1123073113856102,
+ "train_seconds": 9.92116421299579,
+ "params": 13313,
+ "diverged": false
+}

@@ -1,0 +1,16 @@
+{
+ "task": "narma10",
+ "arm": "gru_adamw",
+ "seed": 1,
+ "data_seed": 101,
+ "cfg": {
+  "lr": 0.007179268415819047,
+  "weight_decay": 0.09653878216179956,
+  "clip": 0.9783423160657322
+ },
+ "val_nrmse": 0.10080840275942177,
+ "test_nrmse": 0.09487290817539074,
+ "train_seconds": 4.695100035009091,
+ "params": 12929,
+ "diverged": false
+}

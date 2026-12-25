@@ -1,0 +1,26 @@
+narma10 gru_adamw 0 {'val_nrmse': 0.28022234558306625, 'test_nrmse': 0.2959828756290281, 'train_seconds': 16.581212176999543, 'params': 12929, 'diverged': False}
+narma10 gru_adamw 1 {'val_nrmse': 0.10080840275942177, 'test_nrmse': 0.09487290817539074, 'train_seconds': 4.695100035009091, 'params': 12929, 'diverged': False}
+narma10 gru_adamw 2 {'val_nrmse': 0.05016067426936792, 'test_nrmse': 0.05467026174228826, 'train_seconds': 4.731034742988413, 'params': 12929, 'diverged': False}
+narma10 gru_adamw 3 {'val_nrmse': 0.06814531692716579, 'test_nrmse': 0.07389424492669372, 'train_seconds': 4.747036032989854, 'params': 12929, 'diverged': False}
+narma10 gru_adamw 4 {'val_nrmse': 0.05937575756771465, 'test_nrmse': 0.056146865380604725, 'train_seconds': 4.904388049006229, 'params': 12929, 'diverged': False}
+narma10 gru_adamw 5 {'val_nrmse': 0.05524568039336272, 'test_nrmse': 0.07145091973285363, 'train_seconds': 4.498554948004312, 'params': 12929, 'diverged': False}
+narma10 gru_adamw 6 {'val_nrmse': 0.06410075136790638, 'test_nrmse': 0.0578185671801568, 'train_seconds': 4.36346071898879, 'params': 12929, 'diverged': False}
+/mnt/c/Users/vinicius/Documents/projetos/experimentsAI_wt_E000041/experiments/E000041-muon-gru/src/tasks.py:16: RuntimeWarning: overflow encountered in scalar multiply
+  y[t + 1] = 0.3 * y[t] + 0.05 * y[t] * y[t - 9:t + 1].sum() + 1.5 * u[t - 9] * u[t] + 0.1
+/mnt/c/Users/vinicius/Documents/projetos/experimentsAI_wt_E000041/experiments/E000041-muon-gru/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/mnt/c/Users/vinicius/Documents/projetos/experimentsAI_wt_E000041/experiments/E000041-muon-gru/src/tasks.py:68: RuntimeWarning: invalid value encountered in subtract
+  return ((u - mu) / sd).astype(np.float64), ((y - ym) / ys).astype(np.float64)
+narma10 gru_adamw 7 {'val_nrmse': 1.0, 'test_nrmse': 1.0, 'train_seconds': 4.432720755998162, 'params': 12929, 'diverged': True}
+narma10 gru_adamw 8 {'val_nrmse': 0.052100478787265016, 'test_nrmse': 0.05221320355259814, 'train_seconds': 4.521741620992543, 'params': 12929, 'diverged': False}
+narma10 gru_adamw 9 {'val_nrmse': 0.08423421114610001, 'test_nrmse': 0.09567707833140814, 'train_seconds': 4.435470953001641, 'params': 12929, 'diverged': False}
+narma10 gru_muon 0 {'val_nrmse': 0.05686526062572724, 'test_nrmse': 0.05366438095669139, 'train_seconds': 9.686219816998346, 'params': 12929, 'diverged': False}
+narma10 gru_muon 1 {'val_nrmse': 0.07137814336504064, 'test_nrmse': 0.05805741586084548, 'train_seconds': 10.676203560011345, 'params': 12929, 'diverged': False}
+narma10 gru_muon 2 {'val_nrmse': 0.04607990802523039, 'test_nrmse': 0.04933778110600821, 'train_seconds': 10.409819595995941, 'params': 12929, 'diverged': False}
+narma10 gru_muon 3 {'val_nrmse': 0.05245112002271889, 'test_nrmse': 0.06775614385940829, 'train_seconds': 10.373155206994852, 'params': 12929, 'diverged': False}
+narma10 gru_muon 4 {'val_nrmse': 0.049450539968583625, 'test_nrmse': 0.04338912189737104, 'train_seconds': 9.190446861000964, 'params': 12929, 'diverged': False}
+narma10 gru_muon 5 {'val_nrmse': 0.04984928316072632, 'test_nrmse': 0.08807050923109949, 'train_seconds': 10.660479045996908, 'params': 12929, 'diverged': False}
+narma10 gru_muon 6 {'val_nrmse': 0.0505889630211466, 'test_nrmse': 0.039743411824585725, 'train_seconds': 10.16142245499941, 'params': 12929, 'diverged': False}
+narma10 gru_muon 7 {'val_nrmse': 1.0, 'test_nrmse': 1.0, 'train_seconds': 9.8212124670099, 'params': 12929, 'diverged': True}
+narma10 gru_muon 8 {'val_nrmse': 0.047373088352272386, 'test_nrmse': 0.04983991862937367, 'train_seconds': 9.8765558120067, 'params': 12929, 'diverged': False}
+narma10 gru_muon 9 {'val_nrmse': 0.070893230415303, 'test_nrmse': 0.07603974182266103, 'train_seconds': 10.547241085005226, 'params': 12929, 'diverged': False}
